@@ -1,0 +1,96 @@
+<div class="alumnos-container">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1>Análisis de Inteligencia Artificial</h1>
+    <p>Perfil académico y profesional del alumno</p>
+  </div>
+
+  <div class="card">
+
+    <!-- INFORMACIÓN COMPLETA DEL ALUMNO -->
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Nombre</label>
+        <input type="text" [value]="alumno?.nombre" disabled>
+      </div>
+
+      <div class="field">
+        <label>Apellido</label>
+        <input type="text" [value]="alumno?.apellido" disabled>
+      </div>
+
+      <div class="field">
+        <label>Matrícula</label>
+        <input type="text" [value]="alumno?.matricula" disabled>
+      </div>
+
+      <div class="field">
+        <label>Carrera</label>
+        <input type="text" [value]="alumno?.carrera" disabled>
+      </div>
+
+    </div>
+
+    <div class="form-grid-2">
+
+      <div class="field">
+        <label>Cuatrimestre</label>
+        <input type="text" [value]="alumno?.cuatrimestre" disabled>
+      </div>
+
+      <div class="field">
+        <label>Correo</label>
+        <input type="text" [value]="alumno?.correo" disabled>
+      </div>
+
+    </div>
+
+    <!-- SECCIÓN IA -->
+    <div class="section-title">Resumen generado</div>
+    <div class="section-sub">Análisis automático basado en inteligencia artificial</div>
+
+    <!-- BLOQUE IA -->
+    <div class="modal-resumen">
+
+      <div class="modal-resumen-header">
+        <span class="modal-resumen-badge">Generado por IA</span>
+      </div>
+
+      <div class="modal-resumen-body">
+
+        <p>
+          {{ resumenIA || 'Genera un resumen para visualizar el análisis.' }}
+        </p>
+
+        @if (cargandoIA) {
+          <span class="cursor">|</span>
+        }
+
+        @if (cargandoIA && resumenIA.length === 0) {
+          <div class="modal-loading">
+            <div class="spinner"></div>
+            <span>Generando contenido...</span>
+          </div>
+        }
+
+      </div>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="form-actions">
+      <button class="btn-clear" (click)="regresar()">Regresar</button>
+
+      <button 
+        class="btn-save" 
+        (click)="generarResumen()" 
+        [disabled]="cargandoIA"
+      >
+        {{ cargandoIA ? 'Generando...' : 'Generar Resumen' }}
+      </button>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,92 @@
+<div class="alumnos-container">
+  <div class="page-header">
+    <h1>Gestión de Alumnos</h1>
+    <p>Registra y administra la información académica</p>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="field">
+        <label>Nombre</label>
+        <input type="text" [(ngModel)]="alumno.nombre">
+      </div>
+      <div class="field">
+        <label>Apellido</label>
+        <input type="text" [(ngModel)]="alumno.apellido">
+      </div>
+      <div class="field">
+        <label>Matrícula</label>
+        <input type="text" [(ngModel)]="alumno.matricula">
+      </div>
+      <div class="field">
+        <label>Carrera</label>
+        <input type="text" [(ngModel)]="alumno.carrera">
+      </div>
+    </div>
+    <div class="form-grid-2">
+      <div class="field">
+        <label>Cuatrimestre</label>
+        <input type="text" [(ngModel)]="alumno.cuatrimestre">
+      </div>
+      <div class="field">
+        <label>Correo</label>
+        <input type="email" [(ngModel)]="alumno.correo">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-save" (click)="guardar()">Guardar Registro</button>
+      <button class="btn-clear" (click)="limpiar()">Limpiar</button>
+    </div>
+  </div>
+
+  <h2 class="section-title">Lista de Alumnos</h2>
+  <div class="card table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Matrícula</th>
+          <th>Carrera</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of alumnos; track a.id) {
+          <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.nombre }} {{ a.apellido }}</td>
+            <td>{{ a.matricula }}</td>
+            <td>{{ a.carrera }}</td>
+            <td class="actions">
+              <button class="btn-icon" (click)="editar(a)">✏️</button>
+              <button class="btn-icon" (click)="eliminar(a.id)">🗑️</button>
+              <button class="btn-ia" (click)="verIA(a)">IA</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (modalEdicionVisible) {
+    <div class="modal-overlay" (click)="cerrarModalEdicion()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>Actualizar Información</h2>
+          <button class="modal-close" (click)="cerrarModalEdicion()">✕</button>
+        </div>
+        <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-top: 15px;">
+          <div class="field"><label>Nombre</label><input type="text" [(ngModel)]="alumnoEdicion.nombre"></div>
+          <div class="field"><label>Apellido</label><input type="text" [(ngModel)]="alumnoEdicion.apellido"></div>
+          <div class="field"><label>Matrícula</label><input type="text" [(ngModel)]="alumnoEdicion.matricula"></div>
+          <div class="field"><label>Carrera</label><input type="text" [(ngModel)]="alumnoEdicion.carrera"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-save" (click)="actualizar()">Guardar Cambios</button>
+          <button class="btn-clear" (click)="cerrarModalEdicion()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

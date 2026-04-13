@@ -1,0 +1,119 @@
+<div class="usuarios-container">
+
+  <div class="page-header">
+    <h1>Nuevo usuario</h1>
+    <p>Administra la información de los usuarios</p>
+  </div>
+
+  <div class="card form-card">
+    <div class="form-grid">
+      <div class="field">
+        <label>Nombre <span class="required">*</span></label>
+        <input type="text" placeholder="Nombre" [(ngModel)]="usuario.nombre">
+      </div>
+      <div class="field">
+        <label>Correo electrónico <span class="required">*</span></label>
+        <input type="email" placeholder="correo@ejemplo.com" [(ngModel)]="usuario.correo">
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input type="password" placeholder="••••••••" [(ngModel)]="usuario.contrasena">
+        <span class="field-hint">Obligatoria para crear</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-save" (click)="guardar()">Guardar</button>
+      <button class="btn-clear" (click)="limpiar()">Limpiar</button>
+    </div>
+  </div>
+
+  <h2 class="section-title">Usuarios registrados</h2>
+  <p class="section-sub">Datos obtenidos desde la base de datos</p>
+
+  <div class="card table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr *ngIf="usuarios.length === 0">
+          <td colspan="4" class="empty-state">No hay usuarios registrados</td>
+        </tr>
+
+        <tr *ngFor="let u of usuarios">
+          <td>{{ u.id }}</td>
+          <td>{{ u.nombre }}</td>
+          <td>{{ u.correo }}</td>
+          <td class="actions">
+
+            <!-- ✏️ EDITAR -->
+            <button class="btn-icon" (click)="editar(u)" title="Editar">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M11 2l3 3L5 14H2v-3L11 2z"/>
+              </svg>
+            </button>
+
+            <!-- 🗑️ ELIMINAR -->
+            <button class="btn-icon" (click)="eliminar(u.id)" title="Eliminar">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polyline points="3 6 13 6"/>
+                <path d="M5 6V4h6v2M6 9v4M10 9v4"/>
+                <rect x="2" y="6" width="12" height="8" rx="1"/>
+              </svg>
+            </button>
+
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 🔥 MODAL DE EDICIÓN (IGUAL QUE ALUMNOS) -->
+  @if (modalEdicionVisible) {
+    <div class="modal-overlay" (click)="cerrarModal()">
+      
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        
+        <div class="modal-header">
+          <h2>Editar Usuario</h2>
+          <button class="modal-close" (click)="cerrarModal()">✕</button>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-top: 15px;">
+          
+          <div class="field">
+            <label>Nombre</label>
+            <input type="text" [(ngModel)]="usuarioEdicion.nombre">
+          </div>
+
+          <div class="field">
+            <label>Correo</label>
+            <input type="email" [(ngModel)]="usuarioEdicion.correo">
+          </div>
+
+          <div class="field">
+            <label>Contraseña</label>
+            <input type="password" [(ngModel)]="usuarioEdicion.contrasena">
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-save" (click)="actualizar()">Guardar cambios</button>
+          <button class="btn-clear" (click)="cerrarModal()">Cancelar</button>
+        </div>
+
+      </div>
+
+    </div>
+  }
+
+</div>

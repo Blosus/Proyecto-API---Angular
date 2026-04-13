@@ -1,0 +1,107 @@
+<div class="maestros-container">
+
+  <div class="page-header">
+    <h1>Nuevo maestro</h1>
+    <p>Panel administrativo de maestros</p>
+  </div>
+
+  <div class="card form-card">
+    <div class="form-grid">
+      <div class="field">
+        <label>Nombre</label>
+        <input type="text" [(ngModel)]="maestro.nombre">
+      </div>
+      <div class="field">
+        <label>Apellido</label>
+        <input type="text" [(ngModel)]="maestro.apellido">
+      </div>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="field">
+        <label>Grupo</label>
+        <input type="text" [(ngModel)]="maestro.grupo">
+      </div>
+      <div class="field">
+        <label>Correo</label>
+        <input type="email" [(ngModel)]="maestro.correo">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-save" (click)="guardar()">Guardar</button>
+      <button class="btn-clear" (click)="limpiar()">Limpiar</button>
+    </div>
+  </div>
+
+  <h2 class="section-title">Maestros registrados</h2>
+
+  <div class="card table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Grupo</th>
+          <th>Correo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (m of maestros; track m.id) {
+          <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.nombre }} {{ m.apellido }}</td>
+            <td>{{ m.grupo }}</td>
+            <td>{{ m.correo }}</td>
+            <td class="actions">
+              <button class="btn-icon" (click)="editar(m)">✏️</button>
+              <button class="btn-icon" (click)="eliminar(m.id)">🗑️</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (modalEdicionVisible) {
+    <div class="modal-overlay" (click)="cerrarModal()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+
+        <div class="modal-header">
+          <h2>Editar Maestro</h2>
+          <button class="modal-close" (click)="cerrarModal()">✕</button>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-top: 15px;">
+          <div class="field">
+            <label>Nombre</label>
+            <input type="text" [(ngModel)]="maestroEdicion.nombre">
+          </div>
+
+          <div class="field">
+            <label>Apellido</label>
+            <input type="text" [(ngModel)]="maestroEdicion.apellido">
+          </div>
+
+          <div class="field">
+            <label>Grupo</label>
+            <input type="text" [(ngModel)]="maestroEdicion.grupo">
+          </div>
+
+          <div class="field">
+            <label>Correo</label>
+            <input type="email" [(ngModel)]="maestroEdicion.correo">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-save" (click)="actualizar()">Guardar Cambios</button>
+          <button class="btn-clear" (click)="cerrarModal()">Cancelar</button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+</div>
